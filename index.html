@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hydryx · Claude Tools Overview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&family=Fraunces:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f0f0e8;
+      --surface: #fafaf5;
+      --surface-2: #e8ebe3;
+      --surface-3: #dfe4d8;
+      --border: #d0d8ca;
+      --border-strong: #bbc4b4;
+      --accent: #2ec97a;
+      --accent-2: #0aaa5e;
+      --accent-3: #1e6e47;
+      --accent-glow: rgba(46,201,122,0.18);
+      --text: #131f18;
+      --text-muted: #526059;
+      --text-light: #8a9e92;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --radius-xs: 6px;
+
+      --team-sw: #4a7fd4;
+      --team-da: #d4882a;
+      --team-hw: #18a8a8;
+      --team-ops: #1cb870;
+      --team-sales: #c044a0;
+
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'DM Sans', system-ui, sans-serif;
+      --font-mono: 'DM Mono', 'Courier New', monospace;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 48px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(240,240,232,0.94);
+      backdrop-filter: blur(16px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--font-body);
+      font-size: 1.15rem; font-weight: 700;
+      letter-spacing: -0.3px; color: var(--text);
+    }
+    .logo-mark {
+      width: 32px; height: 32px;
+      background: linear-gradient(140deg, var(--accent), var(--accent-2));
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; font-weight: 800; color: #fff;
+      box-shadow: 0 2px 10px rgba(46,201,122,0.35);
+    }
+    .header-right { display: flex; align-items: center; gap: 12px; }
+    .header-badge {
+      font-size: 0.7rem; color: var(--text-muted);
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 4px 12px; border-radius: 20px;
+      letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      text-align: center;
+      padding: 80px 24px 56px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-2);
+      margin-bottom: 20px; background: rgba(46,201,122,0.1);
+      border: 1px solid rgba(46,201,122,0.3); padding: 5px 14px; border-radius: 20px;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 800; line-height: 1.12;
+      letter-spacing: -1.5px; margin-bottom: 18px; color: var(--text);
+    }
+    .hero h1 em {
+      font-style: italic;
+      background: linear-gradient(90deg, var(--accent-2), var(--accent-3));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 1.05rem; color: var(--text-muted);
+      max-width: 500px; margin: 0 auto; line-height: 1.75;
+    }
+
+    /* ─── TOOL TABS ─── */
+    .tab-nav-wrap {
+      display: flex; justify-content: center;
+      padding: 0 24px 56px;
+    }
+    .tab-nav {
+      display: flex; gap: 4px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 999px; padding: 5px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    }
+    .tab-btn {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 26px; border-radius: 999px; border: none;
+      background: transparent; color: var(--text-muted);
+      font-family: var(--font-body);
+      font-size: 0.9rem; font-weight: 600; cursor: pointer;
+      transition: all 0.22s ease; white-space: nowrap;
+    }
+    .tab-btn:hover { color: var(--text); background: var(--surface-2); }
+    .tab-btn .tab-icon { font-size: 1rem; }
+    .tab-btn.active[data-tab="code"]   { background: var(--accent);   color: #fff; box-shadow: 0 4px 20px rgba(46,201,122,0.4); }
+    .tab-btn.active[data-tab="cowork"] { background: var(--accent-2);  color: #fff; box-shadow: 0 4px 20px rgba(10,170,94,0.4); }
+    .tab-btn.active[data-tab="chat"]   { background: var(--accent-3);  color: #fff; box-shadow: 0 4px 20px rgba(30,110,71,0.45); }
+
+    /* ─── PANELS ─── */
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .panel-inner { max-width: 1140px; margin: 0 auto; padding: 0 24px 100px; }
+
+    /* ─── PANEL INTRO ─── */
+    .panel-intro {
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 32px;
+      margin-bottom: 56px; align-items: stretch;
+    }
+    .panel-intro-text {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 44px 44px 40px;
+    }
+    .panel-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.1em; padding: 5px 12px; border-radius: 20px; margin-bottom: 18px;
+    }
+    .tag-code   { background: rgba(46,201,122,0.12);  color: #0a8c4a; border: 1px solid rgba(46,201,122,0.35); }
+    .tag-cowork { background: rgba(10,170,94,0.12);   color: #065c36; border: 1px solid rgba(10,170,94,0.3); }
+    .tag-chat   { background: rgba(30,110,71,0.1);    color: #1a5c40; border: 1px solid rgba(30,110,71,0.3); }
+    .panel-intro-text h2 {
+      font-family: var(--font-display);
+      font-size: 1.9rem; font-weight: 800; letter-spacing: -0.5px;
+      line-height: 1.2; margin-bottom: 14px; color: var(--text);
+    }
+    .panel-intro-text p { color: var(--text-muted); font-size: 0.97rem; line-height: 1.75; }
+
+    .panel-intro-visual {
+      background: #111a14;
+      border: 1px solid rgba(46,201,122,0.15);
+      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      min-height: 220px; position: relative; overflow: hidden;
+    }
+    .panel-intro-visual::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 60% 40%, rgba(46,201,122,0.12), transparent 60%);
+    }
+    .visual-terminal {
+      font-family: var(--font-mono); font-size: 0.76rem;
+      background: #0a120d; border: 1px solid rgba(46,201,122,0.2);
+      border-radius: 10px; padding: 16px 20px; width: 280px;
+      position: relative; z-index: 1;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+    }
+    .terminal-dots { display: flex; gap: 5px; margin-bottom: 12px; }
+    .terminal-dots span { width: 9px; height: 9px; border-radius: 50%; }
+    .dot-r { background: #ff5f57; } .dot-y { background: #ffbd2e; } .dot-g { background: #28ca41; }
+    .terminal-line { color: #5a8a6a; margin-bottom: 5px; line-height: 1.5; }
+    .terminal-line .cmd { color: var(--accent); font-weight: 500; }
+    .terminal-line .out { color: #8abf9a; }
+    .terminal-line .ok  { color: #28ca41; }
+
+    /* ─── ABILITIES ─── */
+    .section-label {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.12em; color: var(--text-light);
+      margin-bottom: 16px;
+    }
+    .section-label::after {
+      content: ''; flex: 1; height: 1px; background: var(--border);
+    }
+
+    .abilities-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px; margin-bottom: 56px;
+    }
+    .ability-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 18px 20px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .ability-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    }
+    .ability-icon { font-size: 1.4rem; margin-bottom: 10px; }
+    .ability-card h4 { font-size: 0.875rem; font-weight: 700; margin-bottom: 4px; color: var(--text); }
+    .ability-card p  { font-size: 0.78rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* ─── TEAM TOGGLE ─── */
+    .team-section-header {
+      display: flex; align-items: flex-start;
+      justify-content: space-between; gap: 24px;
+      margin-bottom: 28px; flex-wrap: wrap;
+    }
+    .team-toggle {
+      display: flex; gap: 4px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 999px; padding: 4px;
+    }
+    .team-btn {
+      display: flex; align-items: center; gap: 6px;
+      padding: 8px 18px; border-radius: 999px; border: none;
+      background: transparent; color: var(--text-muted);
+      font-family: var(--font-body);
+      font-size: 0.82rem; font-weight: 600; cursor: pointer;
+      transition: all 0.2s; white-space: nowrap;
+    }
+    .team-btn:hover { color: var(--text); background: var(--surface-2); }
+    .team-btn.active[data-team="software"] { background: var(--team-sw);   color: #fff; box-shadow: 0 2px 12px rgba(74,127,212,0.4); }
+    .team-btn.active[data-team="data"]     { background: var(--team-da);   color: #fff; box-shadow: 0 2px 12px rgba(212,136,42,0.4); }
+    .team-btn.active[data-team="hardware"] { background: var(--team-hw);   color: #fff; box-shadow: 0 2px 12px rgba(24,168,168,0.4); }
+    .team-btn.active[data-team="ops"]      { background: var(--team-ops);  color: #fff; box-shadow: 0 2px 12px rgba(28,184,112,0.4); }
+    .team-btn.active[data-team="sales"]    { background: var(--team-sales);color: #fff; box-shadow: 0 2px 12px rgba(192,68,160,0.4); }
+
+    .team-context-pill {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.8rem; color: var(--text-muted);
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 8px 16px; border-radius: 8px;
+      max-width: 380px; line-height: 1.5; flex-shrink: 0;
+    }
+    .team-context-pill .pill-icon { font-size: 1rem; flex-shrink: 0; }
+
+    /* ─── TEAM PANELS ─── */
+    .team-panel { display: none; }
+    .team-panel.active { display: block; }
+
+    /* ─── USE CASE GRID ─── */
+    .usecases-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .usecase-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 30px 32px;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+    .usecase-card:hover { transform: translateY(-2px); }
+
+    /* team-specific hover colours */
+    [data-team-ctx="software"] .usecase-card:hover  { border-color: rgba(74,127,212,0.45); box-shadow: 0 6px 28px rgba(74,127,212,0.09); }
+    [data-team-ctx="data"]     .usecase-card:hover  { border-color: rgba(212,136,42,0.45); box-shadow: 0 6px 28px rgba(212,136,42,0.09); }
+    [data-team-ctx="hardware"] .usecase-card:hover  { border-color: rgba(24,168,168,0.45); box-shadow: 0 6px 28px rgba(24,168,168,0.09); }
+    [data-team-ctx="ops"]      .usecase-card:hover  { border-color: rgba(28,184,112,0.45); box-shadow: 0 6px 28px rgba(28,184,112,0.09); }
+    [data-team-ctx="sales"]    .usecase-card:hover  { border-color: rgba(192,68,160,0.45); box-shadow: 0 6px 28px rgba(192,68,160,0.09); }
+    .cowork .usecase-card:hover { border-color: rgba(10,170,94,0.45); box-shadow: 0 6px 28px rgba(10,170,94,0.09); }
+    .chat   .usecase-card:hover { border-color: rgba(30,110,71,0.45); box-shadow: 0 6px 28px rgba(30,110,71,0.09); }
+
+    /* card top accent stripe */
+    .usecase-card::before {
+      content: ''; position: absolute; top: 0; left: 24px; right: 24px;
+      height: 2px; border-radius: 0 0 2px 2px; opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .usecase-card:hover::before { opacity: 1; }
+    [data-team-ctx="software"] .usecase-card::before { background: var(--team-sw); }
+    [data-team-ctx="data"]     .usecase-card::before { background: var(--team-da); }
+    [data-team-ctx="hardware"] .usecase-card::before { background: var(--team-hw); }
+    [data-team-ctx="ops"]      .usecase-card::before { background: var(--team-ops); }
+    [data-team-ctx="sales"]    .usecase-card::before { background: var(--team-sales); }
+    .cowork .usecase-card::before { background: var(--accent-2); }
+    .chat   .usecase-card::before { background: var(--accent-3); }
+
+    .uc-header { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 12px; }
+    .uc-emoji  { font-size: 1.8rem; flex-shrink: 0; line-height: 1; margin-top: 2px; }
+    .uc-label  {
+      font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--text-light);
+      margin-bottom: 3px;
+    }
+    .uc-title-block h3 {
+      font-size: 1rem; font-weight: 700; line-height: 1.3; color: var(--text);
+    }
+
+    /* divider between header and body */
+    .uc-divider {
+      border: none; border-top: 1px solid var(--border);
+      margin: 14px 0;
+    }
+
+    .uc-desc {
+      font-size: 0.875rem; color: var(--text-muted);
+      line-height: 1.75; margin-bottom: 16px;
+    }
+
+    /* steps */
+    .uc-steps { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .uc-steps li {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 0.84rem; color: var(--text); line-height: 1.55;
+    }
+    .uc-steps li .step-num {
+      flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.62rem; font-weight: 700; margin-top: 1px;
+    }
+    [data-team-ctx="software"] .step-num { background: rgba(74,127,212,0.15);  color: #2d5fa8; }
+    [data-team-ctx="data"]     .step-num { background: rgba(212,136,42,0.15);  color: #9a560c; }
+    [data-team-ctx="hardware"] .step-num { background: rgba(24,168,168,0.15);  color: #0d7272; }
+    [data-team-ctx="ops"]      .step-num { background: rgba(28,184,112,0.15);  color: #0d7040; }
+    [data-team-ctx="sales"]    .step-num { background: rgba(192,68,160,0.15);  color: #961870; }
+    .cowork .step-num { background: rgba(10,170,94,0.15);  color: #065c36; }
+    .chat   .step-num { background: rgba(30,110,71,0.15);  color: #1a5c40; }
+    .code   .step-num { background: rgba(46,201,122,0.15); color: #0a8c4a; }
+
+    .time-save {
+      display: inline-flex; align-items: center; gap: 5px;
+      margin-top: 16px; font-size: 0.73rem; font-weight: 600;
+      padding: 4px 12px; border-radius: 20px; font-family: var(--font-mono);
+    }
+    [data-team-ctx="software"] .time-save { background: rgba(74,127,212,0.1);  color: #2d5fa8; }
+    [data-team-ctx="data"]     .time-save { background: rgba(212,136,42,0.1);  color: #9a560c; }
+    [data-team-ctx="hardware"] .time-save { background: rgba(24,168,168,0.1);  color: #0d7272; }
+    [data-team-ctx="ops"]      .time-save { background: rgba(28,184,112,0.1);  color: #0d7040; }
+    [data-team-ctx="sales"]    .time-save { background: rgba(192,68,160,0.1);  color: #961870; }
+    .cowork .time-save { background: rgba(10,170,94,0.1);  color: #065c36; }
+    .chat   .time-save { background: rgba(30,110,71,0.1);  color: #1a5c40; }
+
+    /* ─── accuracy note ─── */
+    .accuracy-note {
+      display: flex; align-items: flex-start; gap: 10px;
+      background: rgba(255,200,60,0.08); border: 1px solid rgba(255,180,30,0.25);
+      border-radius: var(--radius-sm); padding: 12px 16px;
+      font-size: 0.8rem; color: #7a5c10; margin-top: 16px; line-height: 1.55;
+    }
+    .accuracy-note .note-icon { flex-shrink: 0; font-size: 1rem; }
+
+    /* ─── CTA ─── */
+    .cta-banner { max-width: 1140px; margin: 0 auto 80px; padding: 0 24px; }
+    .cta-inner {
+      background: linear-gradient(135deg, rgba(46,201,122,0.08), rgba(30,110,71,0.08));
+      border: 1px solid rgba(46,201,122,0.25);
+      border-radius: var(--radius); padding: 52px; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .cta-inner::before {
+      content: '';
+      position: absolute; top: -80px; left: 50%; transform: translateX(-50%);
+      width: 400px; height: 200px;
+      background: radial-gradient(ellipse, rgba(46,201,122,0.12), transparent 70%);
+      pointer-events: none;
+    }
+    .cta-inner h3 {
+      font-family: var(--font-display);
+      font-size: 1.8rem; font-weight: 800; margin-bottom: 8px; color: var(--text);
+      position: relative;
+    }
+    .cta-inner p  { color: var(--text-muted); margin-bottom: 28px; font-size: 0.97rem; position: relative; }
+    .cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; position: relative; }
+    .btn {
+      padding: 12px 28px; border-radius: 8px; font-size: 0.9rem;
+      font-weight: 700; cursor: pointer; border: none;
+      transition: all 0.2s; text-decoration: none;
+      font-family: var(--font-body);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff; box-shadow: 0 4px 20px rgba(46,201,122,0.35);
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 28px rgba(46,201,122,0.5); }
+    .btn-secondary {
+      background: var(--surface); color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--accent-2); color: var(--accent-2); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .usecases-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      header { padding: 14px 20px; }
+      .panel-intro { grid-template-columns: 1fr; }
+      .panel-intro-visual { min-height: 180px; }
+      .tab-btn { padding: 9px 16px; font-size: 0.82rem; }
+      .panel-intro-text { padding: 28px; }
+      .hero { padding: 52px 20px 40px; }
+      .team-section-header { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 520px) {
+      .tab-nav { flex-direction: column; border-radius: var(--radius); }
+      .tab-btn { border-radius: var(--radius-sm); }
+      .team-toggle { flex-direction: column; border-radius: var(--radius); }
+      .team-btn { border-radius: var(--radius-sm); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── HEADER ─── -->
+<header>
+  <div class="logo">
+    <div class="logo-mark">H</div>
+    Hydryx
+  </div>
+  <div class="header-right">
+    <span class="header-badge">AI Tools Guide</span>
+  </div>
+</header>
+
+<!-- ─── HERO ─── -->
+<div class="hero">
+  <div class="hero-eyebrow">Welcome to Hydryx</div>
+  <h1>Your AI toolkit,<br /><em>explained simply</em></h1>
+  <p>Three Claude-powered tools are available to every team at Hydryx. Pick your tool, pick your team, and see exactly how it fits your day-to-day work.</p>
+</div>
+
+<!-- ─── TOOL TAB NAV ─── -->
+<div class="tab-nav-wrap">
+  <div class="tab-nav">
+    <button class="tab-btn active" data-tab="code"   onclick="switchTab('code')">  <span class="tab-icon">⌨️</span> Claude Code   </button>
+    <button class="tab-btn"        data-tab="cowork" onclick="switchTab('cowork')"><span class="tab-icon">🤝</span> Claude Cowork </button>
+    <button class="tab-btn"        data-tab="chat"   onclick="switchTab('chat')">  <span class="tab-icon">💬</span> Claude Chat   </button>
+    <button class="tab-btn">  <span class="tab-icon"></span> Claude Design (Coming soon)   </button>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PANEL 1 — CLAUDE CODE
+══════════════════════════════════════════════ -->
+<div id="panel-code" class="panel active code">
+  <div class="panel-inner">
+
+    <div class="panel-intro">
+      <div class="panel-intro-text">
+        <div class="panel-tag tag-code">⌨️ Claude Code</div>
+        <h2>Your AI pair programmer, right in the terminal</h2>
+        <p>Claude Code is a command-line AI tool (integrates with any IDE) that works across your repo and the files you give it access to and works directly alongside you to write, debug, refactor, and ship. It understands Hydryx's pipeline from MQTT broker through SQS and the data parser into the production database, so it gives answers grounded in your actual architecture, not generic examples.</p>
+      </div>
+      <div class="panel-intro-visual">
+        <div class="visual-terminal">
+          <div class="terminal-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
+          <div class="terminal-line"><span class="cmd">$ claude</span></div>
+          <div class="terminal-line"><span class="out">✦ Reading hydryx-parser repo…</span></div>
+          <div class="terminal-line"><span class="out">✦ Found SQS timeout in mqtt_ingest.py</span></div>
+          <div class="terminal-line"><span class="out">✦ Generating fix + test…</span></div>
+          <div class="terminal-line"><span class="ok">✔ Patch ready. Sentry alert resolved.</span></div>
+          <div class="terminal-line" style="margin-top:8px;color:#4a7a60">What's next? <span style="color:var(--accent)">█</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label">Core abilities</div>
+    <div class="abilities-grid">
+      <div class="ability-card"><div class="ability-icon">🔍</div><h4>Codebase understanding</h4><p>Reads your entire repo — Django models, Lambda handlers, Terraform modules — not just a snippet.</p></div>
+      <div class="ability-card"><div class="ability-icon">🐛</div><h4>Bug detection & fixes</h4><p>Traces errors from Sentry stack traces down to root cause and produces a targeted patch with a diff.</p></div>
+      <div class="ability-card"><div class="ability-icon">✍️</div><h4>Code generation</h4><p>Writes new features, API endpoints, ECS tasks, or Lambda handlers from a plain-English description.</p></div>
+      <div class="ability-card"><div class="ability-icon">♻️</div><h4>Refactoring</h4><p>Modernises legacy patterns, splits large functions, removes duplication — file by file, with diffs.</p></div>
+      <div class="ability-card"><div class="ability-icon">🧪</div><h4>Test generation</h4><p>Writes unit and integration tests using your existing framework and fixtures, covering edge cases.</p></div>
+      <div class="ability-card"><div class="ability-icon">📊</div><h4>SQL & data pipelines</h4><p>Writes optimised queries and pandas transforms against your real schema definitions in the codebase.</p></div>
+      <div class="ability-card"><div class="ability-icon">🔎</div><h4>PR & code review</h4><p>Scans pull requests for logic errors, security issues, and style problems before a human reviewer opens them.</p></div>
+      <div class="ability-card"><div class="ability-icon">🏗️</div><h4>Terraform & infra</h4><p>Reviews Terraform plans, spots misconfigured IAM policies, and suggests cost or security improvements.</p></div>
+    </div>
+
+    <!-- Team toggle -->
+    <div class="team-section-header">
+      <div class="team-toggle">
+        <button class="team-btn active" data-team="software" onclick="switchTeam('software')">💻 Software</button>
+        <button class="team-btn"        data-team="data"     onclick="switchTeam('data')">📊 Data Analysis</button>
+        <button class="team-btn"        data-team="hardware" onclick="switchTeam('hardware')">🔧 Hardware</button>
+        <button class="team-btn"        data-team="ops"      onclick="switchTeam('ops')">🏭 Ops</button>
+        <button class="team-btn"        data-team="sales"    onclick="switchTeam('sales')">💼 Sales</button>
+      </div>
+      <div class="team-context-pill">
+        <span class="pill-icon">ℹ️</span>
+        <span id="team-desc">Full-stack pipeline work — Django REST, Python ECS parser, React Portal, Lambda algorithm, Terraform.</span>
+      </div>
+    </div>
+
+    <!-- ── SOFTWARE TEAM ── -->
+    <div id="team-software" class="team-panel active" data-team-ctx="software">
+      <div class="usecases-grid">
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">🐛</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Debugging · Data Parser</div>
+              <h3>Trace a parser failure back to the SQS message in minutes</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">When the data parser throws an exception processing a message from SQS, paste the error into Claude Code. It reads the parser logic and SQS consumer code, identifies whether the issue is a malformed MQTT payload, a missing field, or a queue handling bug, and proposes a targeted fix — without needing to reproduce the issue locally.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> Paste the error or stack trace: "What's causing this?"</li>
+            <li><span class="step-num">2</span> Claude reads the parser, SQS handler, and schema definitions</li>
+            <li><span class="step-num">3</span> Review the root-cause explanation and accept the patch</li>
+          </ul>
+          <div class="time-save">⚡ 1–3 hours of investigation → under 10 minutes</div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">🚀</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Feature Development · Django REST</div>
+              <h3>Add a new Portal API endpoint without touching unrelated code</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">Describe the endpoint in plain English and Claude Code writes the Django view, serializer, URL route, and tests — following Hydryx's existing patterns and conventions. It won't touch unrelated modules or introduce dependencies you don't need.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> "Add a GET /wells/{id}/latest-reading endpoint"</li>
+            <li><span class="step-num">2</span> Claude reads existing views and models, writes the implementation</li>
+            <li><span class="step-num">3</span> Review the diff, run tests, and push — no boilerplate to write</li>
+          </ul>
+          <div class="time-save">⚡ First working draft in under 5 minutes</div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">🤖</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Actuator Control · Lambda Algorithm</div>
+              <h3>Configure multi-sensor actuator logic without breaking other inputs</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">The Lambda algorithm fuses methane %, oxygen %, differential pressure, vacuum pump state, and KNMI weather data to compute a solenoid valve set-point per well. With so many interacting inputs, changing one rule can have unexpected downstream effects. Ask Claude Code to explain the current logic, safely add or tune a rule, and generate tests that cover all the edge cases across every metric combination.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> "What happens to the valve set-point when O₂ is high but CH₄ is also high?"</li>
+            <li><span class="step-num">2</span> Claude traces the three algorithm stages and shows exactly how all inputs combine</li>
+            <li><span class="step-num">3</span> Make a targeted change; Claude writes tests covering affected sensor combinations</li>
+          </ul>
+          <div class="time-save">⚡ Safe actuator tuning without unintended side effects</div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">🏗️</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Infrastructure · Terraform</div>
+              <h3>Review Terraform changes before applying them to AWS</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">Before running <code>terraform apply</code>, ask Claude Code to review the plan. It checks for overly permissive IAM roles, missing resource tags, and any changes that could affect the live data pipeline — SQS, the data parser, RDS, or the broker configuration for either Cedalo or AWS IoT Core.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> Run <code>terraform plan -out=plan.tfplan</code> then show it to Claude</li>
+            <li><span class="step-num">2</span> Claude flags security, cost, or availability risks</li>
+            <li><span class="step-num">3</span> Fix flagged issues before the apply — no surprises in prod</li>
+          </ul>
+          <div class="time-save">⚡ Catch infra issues before they become incidents</div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">⚛️</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Frontend · React Portal</div>
+              <h3>Build new Portal views from a description, not a blank file</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">Describe the screen you need — a per-well gas-flow dashboard, a valve status table, an alarm history timeline — and Claude Code generates a React component that matches the Portal's existing patterns, state management, and API calls.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> "Build a table showing all wells with last-seen methane reading and valve state"</li>
+            <li><span class="step-num">2</span> Claude reads existing components and writes a consistent new one</li>
+            <li><span class="step-num">3</span> Iterate on layout or data — no boilerplate or copy-paste</li>
+          </ul>
+          <div class="time-save">⚡ UI components in minutes, not hours</div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">🧪</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Testing · Full Pipeline</div>
+              <h3>Generate integration tests for the MQTT → Aurora path</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">Ask Claude Code to write integration tests covering the full path: MQTT payload arrives in SQS, the data parser picks it up and processes it, and the record lands correctly in the production database. It includes edge cases like duplicate messages, out-of-range sensor values, and queue retries — using your existing fixtures.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> "Write integration tests for the data parser end-to-end flow"</li>
+            <li><span class="step-num">2</span> Claude reads the parser, DB models, and existing tests</li>
+            <li><span class="step-num">3</span> Run the suite; ask Claude to fix any failures inline</li>
+          </ul>
+          <div class="time-save">⚡ High-coverage test suite without writing it from scratch</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── DATA ANALYSIS TEAM ── -->
+    <div id="team-data" class="team-panel" data-team-ctx="data">
+      <div class="usecases-grid">
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">📊</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Production DB · SQL Queries</div>
+              <h3>Write well-performance queries against the real schema</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">Describe the business question in plain English. Claude Code reads your RDS schema definitions from the codebase, writes an optimised SQL query against the right tables, and explains every join and filter so you understand exactly what you're running — ready to execute on the read-only replica.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> "Show average methane flow per well for the last 30 days, grouped by site"</li>
+            <li><span class="step-num">2</span> Claude reads the schema definitions and writes the SQL for you</li>
+            <li><span class="step-num">3</span> Run it on the read-only replica; iterate on filters or time windows</li>
+          </ul>
+          <div class="time-save">⚡ Complex queries in minutes — no schema guessing</div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">🔍</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Anomaly Detection · RDS</div>
+              <h3>Write queries to surface sensor anomalies from the database</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">Ask Claude Code to write queries that surface anomalies directly from the production database — wells with sudden pressure drops, methane spikes, or oxygen sensor drift. It knows the table structure from the codebase so you don't have to reverse-engineer the schema before writing a single line of SQL.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> "Find wells where differential pressure dropped more than 20% in an hour"</li>
+            <li><span class="step-num">2</span> Claude writes the SQL query with the correct columns and joins</li>
+            <li><span class="step-num">3</span> Run it on the read-only replica and pipe results into a notebook</li>
+          </ul>
+          <div class="time-save">⚡ Surface anomalies without building a separate analytics layer</div>
+          <div class="accuracy-note"><span class="note-icon">ℹ️</span> Claude writes the query for you to run — it doesn't connect to the database directly.</div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">🗄️</div>
+            <div class="uc-title-block">
+              <div class="uc-label">RDS · Schema exploration</div>
+              <h3>Understand the production database without asking the dev team</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">New to the database? Ask Claude Code to explain what the schema looks like — which tables exist, what each field means, how wells, sites, sensor readings, and valve commands are stored. It reads the codebase (models, migrations, ORM definitions) to give you an accurate picture without needing to bother a developer.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> "Explain the well and site tables and how they relate to sensor readings"</li>
+            <li><span class="step-num">2</span> Claude reads the codebase and produces a clear schema summary</li>
+            <li><span class="step-num">3</span> Ask follow-up questions or generate a query straight away</li>
+          </ul>
+          <div class="time-save">⚡ Onboard to the schema in 20 minutes instead of a full day</div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">🐍</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Python Notebooks · RDS</div>
+              <h3>Write notebook queries without guessing column names</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">Ask Claude Code to write the Python code for your notebook — connecting to the read-only RDS replica, running SQL via SQLAlchemy or psycopg2, loading results into a pandas DataFrame, and applying transforms like resampling, rolling averages, or outlier detection. It reads the schema from the codebase so it uses the correct column names.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> "Write notebook code to pull 1-hour rolling avg methane per well for the last 7 days"</li>
+            <li><span class="step-num">2</span> Claude writes the connection + query + pandas transform with correct column names</li>
+            <li><span class="step-num">3</span> Paste into your notebook, run, and iterate</li>
+          </ul>
+          <div class="time-save">⚡ Notebook analysis in minutes, not half a day</div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">🌐</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Hydryx Portal · hydryx.me</div>
+              <h3>Understand what data the portal displays and how to extend it</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">The internal portal at hydryx.me pulls well and site data from the production database. Ask Claude Code to explain which queries back a given view, why a number looks different between the portal and your notebook, or how to add a new data point to an existing page.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> "What query does the well overview page use to calculate average flow?"</li>
+            <li><span class="step-num">2</span> Claude reads the portal code and shows you the exact SQL</li>
+            <li><span class="step-num">3</span> Cross-check with your own analysis or suggest a correction</li>
+          </ul>
+          <div class="time-save">⚡ No more guessing why portal numbers differ from your analysis</div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">🐢</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Performance · RDS Query Optimisation</div>
+              <h3>Optimise slow queries on the read-only replica without a DBA</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">Paste a slow query and Claude Code identifies the bottleneck — missing indexes, unnecessary full-table scans, poor join order — and rewrites it with an explanation of each change. Especially useful as the volume of sensor readings grows over time and ad-hoc reports start timing out.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> Paste the query and its EXPLAIN output</li>
+            <li><span class="step-num">2</span> Claude identifies the bottleneck and rewrites the query</li>
+            <li><span class="step-num">3</span> Compare runtime before and after — iterate if needed</li>
+          </ul>
+          <div class="time-save">⚡ Fast queries without waiting for a backend engineer</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── HARDWARE TEAM ── -->
+    <div id="team-hardware" class="team-panel" data-team-ctx="hardware">
+      <div class="usecases-grid">
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">📡</div>
+            <div class="uc-title-block">
+              <div class="uc-label">MQTT · Payload Design</div>
+              <h3>Design and validate MQTT message schemas for new sensors</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">When adding a new sensor, ask Claude Code to design the MQTT payload schema, validate it against what the data parser expects, and flag any fields that need a parser update before the device ships. It's also useful when testing whether a message will be handled the same way by both the Cedalo broker and AWS IoT Core during the parallel-running period.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> "Design an MQTT payload for a new temperature sensor alongside the existing fields"</li>
+            <li><span class="step-num">2</span> Claude reads the parser schema and designs a compatible payload</li>
+            <li><span class="step-num">3</span> Get a list of parser changes needed before deployment</li>
+          </ul>
+          <div class="time-save">⚡ Catch parser/hardware mismatches before the device is in the field</div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">🔌</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Valve Commands · Bray / EBRO</div>
+              <h3>Understand and test valve command formatting</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">The Lambda algorithm sends valve commands to Bray and EBRO actuators in the field. Ask Claude Code to explain the command format, write test cases for boundary values (fully open, fully closed, partial set-points), and verify the command serialisation matches what the hardware expects.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> "Show me how valve commands are structured and what the valid range is"</li>
+            <li><span class="step-num">2</span> Claude reads the Lambda send-command stage and explains the format</li>
+            <li><span class="step-num">3</span> Generate tests for edge values — and confirm they reach the device correctly</li>
+          </ul>
+          <div class="time-save">⚡ Validate command format without field testing every edge case</div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">🛠️</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Connectivity · Cellular / Satellite</div>
+              <h3>Debug intermittent connectivity and SQS backlog issues</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">When a device switches from cellular to satellite fallback, messages may arrive out of order or delayed, causing the SQS FIFO buffer to build up. Ask Claude Code to trace the retry logic in the parser, identify message deduplication gaps, and suggest improvements to handle flaky connectivity gracefully.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> "Why are we seeing duplicate readings when a device reconnects after satellite fallback?"</li>
+            <li><span class="step-num">2</span> Claude reads the SQS consumer and deduplication logic</li>
+            <li><span class="step-num">3</span> Propose a fix and write a test simulating the reconnect scenario</li>
+          </ul>
+          <div class="time-save">⚡ Resolve connectivity edge cases before they affect data quality</div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">🧪</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Sensor Calibration · Data Validation</div>
+              <h3>Write validation scripts for incoming sensor readings</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">Methane, oxygen, and differential pressure readings all have expected physical ranges. Ask Claude Code to write a validation layer in the Python parser that rejects or flags out-of-range values, logs them to Sentry, and prevents bad calibration data from polluting the Aurora operational database.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> "Add sensor range validation for CH4 (0–100%), O2 (0–25%), and dP (-500 to 500 Pa)"</li>
+            <li><span class="step-num">2</span> Claude writes the validation logic inside the ECS parser</li>
+            <li><span class="step-num">3</span> Review the Sentry integration and deploy — bad data never reaches Aurora</li>
+          </ul>
+          <div class="time-save">⚡ Protect data quality without writing boilerplate validation by hand</div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">🔐</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Security · MQTT Encryption</div>
+              <h3>Audit the encrypted MQTT path from device to AWS IoT Core</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">Device messages are end-to-end encrypted over MQTT before hitting the external broker and then AWS IoT Core. Ask Claude Code to audit the encryption configuration, check certificate handling in the comms module code, and flag any misconfigurations that could expose sensor data in transit.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> "Audit our MQTT TLS configuration for the device comms module"</li>
+            <li><span class="step-num">2</span> Claude reviews cert pinning, cipher suites, and handshake logic</li>
+            <li><span class="step-num">3</span> Receive a ranked list of findings with recommended fixes</li>
+          </ul>
+          <div class="time-save">⚡ Security audit in minutes, not a dedicated pen-test sprint</div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">📖</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Documentation · Device Protocol</div>
+              <h3>Auto-generate device communication docs from source code</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">Ask Claude Code to read the comms module and MQTT payload code and produce a clear protocol specification — message types, field names, units, valid ranges, and retry behaviour. Useful when onboarding a new hardware supplier or sharing the spec with the software team.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> "Generate a protocol spec from the device comms and parser code"</li>
+            <li><span class="step-num">2</span> Claude reads both sides and produces a structured specification</li>
+            <li><span class="step-num">3</span> Export as Markdown or PDF — share with any team or supplier</li>
+          </ul>
+          <div class="time-save">⚡ Protocol docs in 10 min instead of a 2-day write-up</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── OPS TEAM ── -->
+    <div id="team-ops" class="team-panel" data-team-ctx="ops">
+      <div class="usecases-grid">
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">🗺️</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Site Preparation</div>
+              <h3>Get a ready-to-run query for device status before a field visit</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">Before driving to a landfill site, ask Claude Code to write a query for all devices at that location — last-seen time, current valve state, recent alerts, and wells flagged as offline. Run it on the read-only replica, arrive informed, and discover problems before you're on-site.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> "Write a query for all devices at Site X — last reading, valve state, alerts"</li>
+            <li><span class="step-num">2</span> Claude writes the SQL; you run it on the read-only replica</li>
+            <li><span class="step-num">3</span> Use the results to prioritise which wells to check first</li>
+          </ul>
+          <div class="time-save">⚡ Arrive prepared — no surprises on-site</div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">🔧</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Device Configuration</div>
+              <h3>Understand what a config change will do before applying it</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">Before changing a device's set-points or communication parameters on-site, ask Claude Code to explain what that configuration controls — how it feeds into the Lambda algorithm's actuator decisions, which sensor thresholds it affects, and what to watch for after applying the change.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> "What does changing the minimum flow set-point do to the algorithm's valve decisions?"</li>
+            <li><span class="step-num">2</span> Claude reads the algorithm Lambda and explains the downstream effect</li>
+            <li><span class="step-num">3</span> Apply the change confidently, knowing what to monitor afterwards</li>
+          </ul>
+          <div class="time-save">⚡ No more config changes that cause unexpected behaviour</div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">📋</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Fleet Monitoring</div>
+              <h3>Write a query to flag devices that haven't reported in 24 hours</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">Ask Claude Code to write a SQL query that scans all active devices and finds any that haven't sent a reading in the last 24 hours. Run it against the read-only replica and paste the results into a Slack message or email to the software team — no coding needed on your end.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> "Write a query to find all devices with no reading in the last 24 hours"</li>
+            <li><span class="step-num">2</span> Claude writes the SQL with device ID, site, and last-seen timestamp</li>
+            <li><span class="step-num">3</span> Run it daily on the read-only replica as a quick morning health check</li>
+          </ul>
+          <div class="time-save">⚡ Catch silent device failures before customers do</div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">📝</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Cross-team Communication</div>
+              <h3>Turn field notes into a structured bug report for the software team</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">After a site visit, paste your rough notes into Claude Code and ask it to format them into a clear bug report — what device, what site, what symptoms were observed, what was tried, and what the software team needs to investigate. No more emails that get lost or misunderstood.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> Paste raw field notes: "Device at Well 4 keeps dropping MQTT connection after ~2hrs"</li>
+            <li><span class="step-num">2</span> Claude formats them into a structured issue with relevant context</li>
+            <li><span class="step-num">3</span> Send to the software team — they have everything they need to investigate</li>
+          </ul>
+          <div class="time-save">⚡ Field issues get fixed faster when they're clearly reported</div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">📊</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Customer Reporting</div>
+              <h3>Generate a per-site performance query to share with sales</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">When sales needs a customer health update, ask Claude Code to write a SQL query for that site's uptime, average methane capture, valve operation counts, and alert history. Run it against the read-only replica, then paste the results into a customer-facing update or hand them to sales.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> "Write a query for Site X performance over the last 90 days — uptime, methane flow, alerts"</li>
+            <li><span class="step-num">2</span> Claude writes the SQL; you run it and get a clean result set</li>
+            <li><span class="step-num">3</span> Hand the numbers to sales without needing to involve the data team</li>
+          </ul>
+          <div class="time-save">⚡ Customer updates without chasing the data team each time</div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">💡</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Product Feedback</div>
+              <h3>Structure improvement suggestions into actionable feature requests</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">Ops teams see the product from a perspective no one else does. When you notice a recurring friction point — a configuration step that's too manual, a missing alarm, a Portal view that doesn't show the right info on-site — ask Claude Code to help you write it up as a clear, actionable feature request for the software team.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> Describe the problem: "We always have to check two screens to find the last valve command"</li>
+            <li><span class="step-num">2</span> Claude formats it as a feature request with context, impact, and a suggested solution</li>
+            <li><span class="step-num">3</span> Submit it to the backlog — with enough detail that it actually gets prioritised</li>
+          </ul>
+          <div class="time-save">⚡ Field insights become product improvements, not lost Slack messages</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── SALES TEAM ── -->
+    <div id="team-sales" class="team-panel" data-team-ctx="sales">
+      <div class="usecases-grid">
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">🏭</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Prospect Research</div>
+              <h3>Get a site-level data query ready before a prospect call</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">If a prospect is already a Hydryx customer or in a trial, ask Claude Code to write a SQL query for their site — number of active wells, average methane capture, device uptime. Run it on the read-only replica and go into the call with real numbers, not vague claims.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> "Write a query for Site X's performance over the last 60 days"</li>
+            <li><span class="step-num">2</span> Claude writes the SQL; you run it and get uptime, methane flow, and alert counts</li>
+            <li><span class="step-num">3</span> Use the numbers in your call — concrete data builds trust faster than slides</li>
+          </ul>
+          <div class="time-save">⚡ Data-backed conversations without chasing the ops team</div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">❓</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Technical Questions</div>
+              <h3>Understand how the product works without asking an engineer</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">When a prospect asks a technical question — "How does the algorithm decide when to open a valve?", "What happens if cellular goes down?", "How does data get to Blockbax?" — ask Claude Code to explain it in plain English using the actual codebase, so your answer is accurate, not approximate.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> "Explain how the algorithm decides valve set-points based on methane and oxygen readings"</li>
+            <li><span class="step-num">2</span> Claude reads the Lambda algorithm and returns a plain-English explanation</li>
+            <li><span class="step-num">3</span> Answer the prospect confidently — no need to loop in an engineer</li>
+          </ul>
+          <div class="time-save">⚡ Answer technical questions in the call, not 2 days later</div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">📈</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Customer Success</div>
+              <h3>Generate a ROI summary for a renewal or upsell conversation</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">Before a renewal meeting, ask Claude Code to write a SQL query for a customer's methane capture improvement, device uptime, and alert history since go-live. Run it against the read-only replica, then turn those numbers into a clear value story that makes the renewal conversation easy.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> "Write a query comparing Site X's methane capture in Q1 vs. Q4 last year"</li>
+            <li><span class="step-num">2</span> Claude writes the SQL; you run it and get the comparison with figures</li>
+            <li><span class="step-num">3</span> Use it as the opening slide in the renewal meeting</li>
+          </ul>
+          <div class="time-save">⚡ Renewals backed by data close faster</div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">🔔</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Customer Health</div>
+              <h3>Spot at-risk customers before they raise a complaint</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">Ask Claude Code to write a SQL query that flags customers with declining device uptime, increasing alert frequency, or wells that haven't sent data in several days. Run it on the read-only replica and get ahead of churn by reaching out before the customer notices the problem.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> "Write a query for customer sites with more than 3 device alerts this week"</li>
+            <li><span class="step-num">2</span> Claude writes the SQL; you run it and get a ranked list with context</li>
+            <li><span class="step-num">3</span> Proactively reach out — customers notice you care before they complain</li>
+          </ul>
+          <div class="time-save">⚡ Reduce churn by spotting issues before customers do</div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">📄</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Proposals</div>
+              <h3>Generate a tailored technical summary for a new site proposal</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">When preparing a proposal for a new landfill site, ask Claude Code to write a query pulling benchmarks from similar existing sites — average wells monitored, typical methane capture improvement, standard deployment timeline. Run it on the read-only replica and include the real figures in your proposal.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> "What's the average methane capture improvement across sites with 10–20 wells?"</li>
+            <li><span class="step-num">2</span> Claude writes the SQL; you run it across similar deployments to get benchmarks</li>
+            <li><span class="step-num">3</span> Include the figures in your proposal — specific beats generic every time</li>
+          </ul>
+          <div class="time-save">⚡ Proposals with real data win more often</div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">🗣️</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Feedback Loop</div>
+              <h3>Translate customer feedback into structured input for the product team</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">When customers tell you what's missing or frustrating — a missing Portal view, an alert they wish existed, a report they have to build manually — ask Claude Code to help structure that feedback into a clear product request with business context, so it gets properly evaluated rather than sitting in a notes doc.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> Describe the customer's pain point in plain language</li>
+            <li><span class="step-num">2</span> Claude formats it as a structured request with impact and suggested solution</li>
+            <li><span class="step-num">3</span> Send it to the product backlog — customer voice, clearly articulated</li>
+          </ul>
+          <div class="time-save">⚡ Customer insights actually reach the roadmap</div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PANEL 2 — CLAUDE COWORK
+══════════════════════════════════════════════ -->
+<div id="panel-cowork" class="panel cowork">
+  <div class="panel-inner">
+
+    <div class="panel-intro">
+      <div class="panel-intro-text">
+        <div class="panel-tag tag-cowork">🤝 Claude Cowork</div>
+        <h2>Shared AI workflows anyone on the team can trigger</h2>
+        <p>Claude Cowork turns one-off prompts into reusable skills. Marketing can publish a blog draft in 2 minutes. Finance can reconcile invoices without copy-pasting. Ops can run a daily Slack briefing automatically. No prompting expertise required — just click and run.</p>
+      </div>
+      <div class="panel-intro-visual">
+        <div class="visual-terminal" style="border-color:rgba(10,170,94,0.3)">
+          <div class="terminal-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
+          <div class="terminal-line" style="color:var(--accent)">▸ Blog Writer skill active</div>
+          <div class="terminal-line">Input: LinkedIn post URL</div>
+          <div class="terminal-line"><span class="out">✦ Drafting article…</span></div>
+          <div class="terminal-line"><span class="out">✦ Uploading to Webflow CMS</span></div>
+          <div class="terminal-line"><span class="ok">✔ Draft ready for review</span></div>
+          <div class="terminal-line" style="margin-top:8px;color:#4a7a60">Shared with: marketing@hydryx.io</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label">Core abilities</div>
+    <div class="abilities-grid">
+      <div class="ability-card"><div class="ability-icon">🧩</div><h4>One-click skills</h4><p>Activate purpose-built workflows (blog writer, invoice hunter, PDF tools) with a single click.</p></div>
+      <div class="ability-card"><div class="ability-icon">🔗</div><h4>Tool integrations</h4><p>Connects to Slack, Gmail, Webflow, Google Drive, and more — no glue code needed.</p></div>
+      <div class="ability-card"><div class="ability-icon">🔄</div><h4>Repeatable workflows</h4><p>Encode multi-step processes so anyone on the team can run them consistently every time.</p></div>
+      <div class="ability-card"><div class="ability-icon">👥</div><h4>Shared sessions</h4><p>Share an AI session across teammates so everyone works from the same context and output.</p></div>
+      <div class="ability-card"><div class="ability-icon">⏰</div><h4>Scheduled agents</h4><p>Set agents to run on a schedule — daily reports, weekly digests, recurring data pulls.</p></div>
+      <div class="ability-card"><div class="ability-icon">🏗️</div><h4>Custom skill creation</h4><p>Build skills tailored to Hydryx's internal processes and data sources.</p></div>
+    </div>
+
+    <div class="section-label">Team use cases</div>
+    <div class="team-section-header">
+      <div class="team-toggle">
+        <button class="team-btn active" data-team="software" onclick="switchCoworkTeam('software')">💻 Software</button>
+        <button class="team-btn" data-team="data" onclick="switchCoworkTeam('data')">📊 Data Analysis</button>
+        <button class="team-btn" data-team="hardware" onclick="switchCoworkTeam('hardware')">🔧 Hardware</button>
+        <button class="team-btn" data-team="ops" onclick="switchCoworkTeam('ops')">🏭 Ops</button>
+        <button class="team-btn" data-team="sales" onclick="switchCoworkTeam('sales')">💼 Sales</button>
+      </div>
+
+      
+      <div class="team-context-pill">
+        <span class="pill-icon">ℹ️</span>
+        <span id="cowork-team-desc">Reusable internal workflows for recurring software-team communication, documentation, and issue triage.</span>
+      </div>
+
+
+    </div>
+        <!-- ── COWORK: SOFTWARE TEAM ── -->
+    <div id="cowork-team-software" class="team-panel active" data-team-ctx="software">
+      <div class="usecases-grid">
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">🚨</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Incident Handling</div>
+              <h3>Turn parser or pipeline incidents into a consistent triage report</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">When something breaks in the Hydryx pipeline, Cowork can turn raw logs, Slack messages, and engineer notes into a structured incident summary. Instead of every person documenting issues differently, the team gets the same format every time: what happened, likely impact, affected component, open questions, and next actions.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> Paste the incident notes, error messages, or Slack thread into the skill</li>
+            <li><span class="step-num">2</span> Claude turns them into a standard Hydryx incident report</li>
+            <li><span class="step-num">3</span> Share the output with the team or attach it to your internal tracker</li>
+          </ul>
+          <div class="time-save">⚡ Faster handovers and fewer half-documented incidents</div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">📘</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Internal Documentation</div>
+              <h3>Turn technical changes into release notes and internal updates</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">After a deployment or system change, Cowork can generate a clear internal update for Hydryx teams: what changed, what teams should know, whether any process changed, and what to watch in the portal or device data afterwards.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> Provide the change summary, PR notes, or rollout notes</li>
+            <li><span class="step-num">2</span> Claude drafts a clean internal release update</li>
+            <li><span class="step-num">3</span> Share it in Slack, email, or your internal docs</li>
+          </ul>
+          <div class="time-save">⚡ Keep non-engineers informed without writing every update from scratch</div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">🧭</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Cross-team Requests</div>
+              <h3>Standardise incoming requests from ops, sales, and data</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">Software teams lose time when requests arrive as vague messages. A Cowork skill can convert rough requests into a clean engineering-ready format with context, priority, expected outcome, and the part of the Hydryx system likely involved.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> Drop in the raw request or message thread</li>
+            <li><span class="step-num">2</span> Claude extracts the key problem, business context, and missing details</li>
+            <li><span class="step-num">3</span> Output a standard request format for the backlog or team queue</li>
+          </ul>
+          <div class="time-save">⚡ Less time deciphering requests, more time solving them</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── COWORK: DATA TEAM ── -->
+    <div id="cowork-team-data" class="team-panel" data-team-ctx="data">
+      <div class="usecases-grid">
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">📈</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Recurring Reporting</div>
+              <h3>Generate a weekly Hydryx performance summary from analyst outputs</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">When analysts already have SQL or notebook outputs, Cowork can turn those raw numbers into a consistent weekly summary for the wider business: site trends, methane performance, offline wells, notable anomalies, and key actions to investigate.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> Upload the CSV, spreadsheet, or notebook output</li>
+            <li><span class="step-num">2</span> Claude writes the summary in a standard Hydryx reporting format</li>
+            <li><span class="step-num">3</span> Send it to Slack, Drive, or email for the wider team</li>
+          </ul>
+          <div class="time-save">⚡ Analysis becomes shareable without manual write-up every week</div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">🧹</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Analysis Intake</div>
+              <h3>Turn business questions into structured analyst briefs</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">Cowork can help the data team handle incoming requests from ops, sales, or leadership by translating vague asks into a clean analysis brief: business question, suggested metrics, time period, entities involved, and expected output.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> Paste the original request into the skill</li>
+            <li><span class="step-num">2</span> Claude rewrites it as an analyst-ready brief</li>
+            <li><span class="step-num">3</span> Save or share the brief before starting the analysis</li>
+          </ul>
+          <div class="time-save">⚡ Cleaner analysis requests, especially useful for new analysts</div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">🗂️</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Portal / Reporting Alignment</div>
+              <h3>Document why portal numbers and analysis outputs differ</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">When a metric differs between hydryx.me, a spreadsheet, or a notebook output, Cowork can help create a short explanatory note for non-technical teams. This avoids repeated back-and-forth and makes reporting differences understandable across Hydryx.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> Provide the two outputs and a short explanation of the difference</li>
+            <li><span class="step-num">2</span> Claude drafts a business-friendly explanation</li>
+            <li><span class="step-num">3</span> Reuse it in Slack, docs, or a report appendix</li>
+          </ul>
+          <div class="time-save">⚡ Fewer repeated questions about “why the numbers don’t match”</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── COWORK: HARDWARE TEAM ── -->
+    <div id="cowork-team-hardware" class="team-panel" data-team-ctx="hardware">
+      <div class="usecases-grid">
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">📄</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Supplier Documentation</div>
+              <h3>Summarise valve, sensor, and comms supplier PDFs into usable notes</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">Hardware teams often work from long supplier documents. Cowork can turn a Bray or EBRO valve document, sensor spec sheet, or connectivity manual into a short Hydryx-ready summary: key limits, required settings, compatibility notes, and field implications.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> Upload the supplier PDF or manual</li>
+            <li><span class="step-num">2</span> Claude extracts the most relevant technical details</li>
+            <li><span class="step-num">3</span> Save the output as a reusable internal reference</li>
+          </ul>
+          <div class="time-save">⚡ Turn long vendor docs into practical field-ready notes</div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">🛠️</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Field-to-Engineering Handover</div>
+              <h3>Turn hardware test notes into a structured issue or change request</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">When the hardware team finds an issue during testing or deployment, Cowork can convert rough observations into a structured handover for software or ops: device context, expected behaviour, actual behaviour, suspected cause, and what should happen next.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> Paste the raw notes, photos, or observations into the skill</li>
+            <li><span class="step-num">2</span> Claude organises them into a clear issue summary</li>
+            <li><span class="step-num">3</span> Share the result with the right internal team</li>
+          </ul>
+          <div class="time-save">⚡ Better communication between field, hardware, and software</div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">📚</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Onboarding</div>
+              <h3>Create internal setup and troubleshooting guides for new hardware teammates</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">Cowork can turn repeated explanations into reusable onboarding assets: how Hydryx devices communicate, common failure modes, what to check during device prep, and which supplier docs matter most.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> Collect existing notes, checklists, and source docs</li>
+            <li><span class="step-num">2</span> Claude combines them into a standard guide</li>
+            <li><span class="step-num">3</span> Reuse it for every new teammate or supplier handover</li>
+          </ul>
+          <div class="time-save">⚡ Reusable know-how instead of repeating the same explanations</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── COWORK: OPS TEAM ── -->
+    <div id="cowork-team-ops" class="team-panel" data-team-ctx="ops">
+      <div class="usecases-grid">
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">🌅</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Daily Operations</div>
+              <h3>Run a daily fleet briefing for the ops team</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">Cowork is a strong fit for repeatable ops communication. A shared workflow can generate a daily internal briefing with key device issues, sites needing attention, offline units, and any follow-ups from the previous day.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> Connect the inputs once: notes, exports, or internal sources</li>
+            <li><span class="step-num">2</span> Claude compiles the update into a standard daily format</li>
+            <li><span class="step-num">3</span> Send it automatically to Slack or email each morning</li>
+          </ul>
+          <div class="time-save">⚡ Replace the recurring manual morning status message</div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">🚗</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Field Visits</div>
+              <h3>Generate a site-visit briefing pack before leaving for the field</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">Before a site visit, Cowork can compile a standard pre-visit pack: site notes, recent issues, known device problems, open actions, and customer context. This keeps every field visit prepared, even when someone new is covering the site.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> Select the site or customer</li>
+            <li><span class="step-num">2</span> Claude pulls together the relevant notes and context</li>
+            <li><span class="step-num">3</span> Use the briefing on-site or share it with the rest of the team</li>
+          </ul>
+          <div class="time-save">⚡ Better-prepared site visits with less last-minute digging</div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">📝</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Post-Visit Reporting</div>
+              <h3>Turn raw field notes into a clean customer or internal update</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">After a visit, Cowork can take rough notes and convert them into a structured summary for internal teams or customers: what was checked, what changed, what issues remain, and whether follow-up is needed from software, hardware, or sales.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> Paste your raw visit notes into the skill</li>
+            <li><span class="step-num">2</span> Claude writes a clear, shareable summary</li>
+            <li><span class="step-num">3</span> Send it internally or adapt it for the customer</li>
+          </ul>
+          <div class="time-save">⚡ Faster handovers after every field visit</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── COWORK: SALES TEAM ── -->
+    <div id="cowork-team-sales" class="team-panel" data-team-ctx="sales">
+      <div class="usecases-grid">
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">📦</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Proposal Prep</div>
+              <h3>Generate a first-draft proposal pack using Hydryx templates</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">Sales teams repeat the same proposal work constantly. Cowork can turn a few inputs — customer type, site context, scope, and benchmarks — into a first-draft proposal structure with the right sections, tone, and Hydryx framing.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> Enter the prospect details and proposal context</li>
+            <li><span class="step-num">2</span> Claude drafts the proposal in the Hydryx format</li>
+            <li><span class="step-num">3</span> Review and personalise instead of starting from zero</li>
+          </ul>
+          <div class="time-save">⚡ First draft in minutes instead of rebuilding every proposal manually</div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">🤝</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Meeting Follow-up</div>
+              <h3>Turn call notes into structured follow-up emails and CRM-ready summaries</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">After prospect or customer calls, Cowork can convert rough notes into a consistent follow-up package: summary email, open questions, internal action items, and a short CRM-ready note.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> Paste in the meeting notes or transcript</li>
+            <li><span class="step-num">2</span> Claude creates the follow-up email and internal summary</li>
+            <li><span class="step-num">3</span> Send externally and save the internal version for the team</li>
+          </ul>
+          <div class="time-save">⚡ Better follow-up quality, especially after busy call days</div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="uc-header">
+            <div class="uc-emoji">🔄</div>
+            <div class="uc-title-block">
+              <div class="uc-label">Customer Feedback Loop</div>
+              <h3>Convert recurring customer feedback into a reusable internal summary</h3>
+            </div>
+          </div>
+          <hr class="uc-divider">
+          <p class="uc-desc">When the same feedback keeps appearing across customers, Cowork can collect and standardise it for internal teams. This helps Hydryx spot repeated product requests, reporting needs, or customer confusion patterns earlier.</p>
+          <ul class="uc-steps">
+            <li><span class="step-num">1</span> Add call notes, emails, or feedback snippets</li>
+            <li><span class="step-num">2</span> Claude groups them into themes and rewrites them clearly</li>
+            <li><span class="step-num">3</span> Share the output with product, ops, or leadership</li>
+          </ul>
+          <div class="time-save">⚡ Repeated customer signals become visible faster</div>
+        </div>
+
+      </div>
+    </div>
+
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PANEL 3 — CLAUDE CHAT
+══════════════════════════════════════════════ -->
+<div id="panel-chat" class="panel chat">
+  <div class="panel-inner">
+
+    <div class="panel-intro">
+      <div class="panel-intro-text">
+        <div class="panel-tag tag-chat">💬 Claude Chat</div>
+        <h2>Expert-level thinking, for every role at Hydryx</h2>
+        <p>Claude Chat is the fastest way to get expert help with writing, research, contracts, and strategy — no technical knowledge needed. Just describe what you need as you would to a brilliant colleague, and get a thorough, thoughtful answer.</p>
+      </div>
+      <div class="panel-intro-visual">
+        <div class="visual-terminal" style="border-color:rgba(30,110,71,0.35)">
+          <div class="terminal-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
+          <div class="terminal-line" style="color:var(--accent)">You: Summarise this supplier contract</div>
+          <div class="terminal-line" style="margin-top:6px;color:#8abf9a">Claude: Key terms —</div>
+          <div class="terminal-line">• Duration: 24 months, auto-renew</div>
+          <div class="terminal-line">• Liability cap: €50 000</div>
+          <div class="terminal-line">• Delivery SLA: 10 working days</div>
+          <div class="terminal-line" style="margin-top:8px;color:var(--accent)">You: Any risks? <span style="color:#4a7a60">█</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label">Core abilities</div>
+    <div class="abilities-grid">
+      <div class="ability-card"><div class="ability-icon">🧠</div><h4>Deep reasoning</h4><p>Thinks through complex problems step by step — strategy, trade-offs, and nuanced decisions.</p></div>
+      <div class="ability-card"><div class="ability-icon">✍️</div><h4>Writing & editing</h4><p>Drafts, rewrites, and polishes emails, proposals, reports, and presentations.</p></div>
+      <div class="ability-card"><div class="ability-icon">📑</div><h4>Document analysis</h4><p>Reads, summarises, and extracts key information from uploaded PDFs, contracts, and reports.</p></div>
+      <div class="ability-card"><div class="ability-icon">🔬</div><h4>Research synthesis</h4><p>Aggregates information on any topic and delivers structured, actionable summaries.</p></div>
+      <div class="ability-card"><div class="ability-icon">💡</div><h4>Brainstorming</h4><p>Generates ideas, challenges assumptions, and stress-tests proposals with fresh perspectives.</p></div>
+      <div class="ability-card"><div class="ability-icon">🌍</div><h4>Translation & localisation</h4><p>Translates and adapts content across languages while preserving tone and intent.</p></div>
+    </div>
+
+    <div class="section-label">Use cases — Every team at Hydryx</div>
+    <div class="usecases-grid">
+
+      <div class="usecase-card">
+        <div class="uc-header">
+          <div class="uc-emoji">📧</div>
+          <div class="uc-title-block">
+            <div class="uc-label">Communication</div>
+            <h3>Draft professional client or partner emails in seconds</h3>
+          </div>
+        </div>
+        <hr class="uc-divider">
+        <p class="uc-desc">Describe the situation — a customer asking about delayed installation, a partner inquiry about Blockbax data access, or an internal escalation — and Claude writes a clear, professional email in your tone.</p>
+        <ul class="uc-steps">
+          <li><span class="step-num">1</span> Describe who you're writing to and the key message</li>
+          <li><span class="step-num">2</span> Claude drafts a complete, polished email</li>
+          <li><span class="step-num">3</span> Tweak the tone or detail until it's right, then send</li>
+        </ul>
+        <div class="time-save">⚡ 2-minute draft vs. 20 minutes staring at a blank page</div>
+      </div>
+
+      <div class="usecase-card">
+        <div class="uc-header">
+          <div class="uc-emoji">📜</div>
+          <div class="uc-title-block">
+            <div class="uc-label">Legal & Contracts</div>
+            <h3>Understand hardware supplier or SaaS contracts without a lawyer</h3>
+          </div>
+        </div>
+        <hr class="uc-divider">
+        <p class="uc-desc">Upload a contract from a valve supplier, a cloud vendor, or a new SaaS tool and ask Claude to summarise the key clauses, flag unusual terms (liability caps, data ownership, auto-renewals), and explain what you're actually agreeing to.</p>
+        <ul class="uc-steps">
+          <li><span class="step-num">1</span> Upload the PDF contract</li>
+          <li><span class="step-num">2</span> "Summarise and flag anything risky"</li>
+          <li><span class="step-num">3</span> Use the summary to guide your negotiation or sign-off</li>
+        </ul>
+        <div class="time-save">⚡ First-pass review in under 3 minutes</div>
+      </div>
+
+      <div class="usecase-card">
+        <div class="uc-header">
+          <div class="uc-emoji">📋</div>
+          <div class="uc-title-block">
+            <div class="uc-label">Research</div>
+            <h3>Get a briefing on any landfill gas regulation or market topic</h3>
+          </div>
+        </div>
+        <hr class="uc-divider">
+        <p class="uc-desc">Ask Claude to research EU landfill gas regulations, methane emission standards, competitor monitoring approaches, or IoT connectivity trends. Receive a structured briefing with context and key takeaways — ready to share or present.</p>
+        <ul class="uc-steps">
+          <li><span class="step-num">1</span> "Summarise EU landfill gas monitoring regulations for 2025"</li>
+          <li><span class="step-num">2</span> Claude returns a structured briefing with key points</li>
+          <li><span class="step-num">3</span> Ask follow-up questions to drill into specific areas</li>
+        </ul>
+        <div class="time-save">⚡ Research briefing in minutes, not half a day</div>
+      </div>
+
+      <div class="usecase-card">
+        <div class="uc-header">
+          <div class="uc-emoji">🎯</div>
+          <div class="uc-title-block">
+            <div class="uc-label">Strategy</div>
+            <h3>Stress-test a product decision or business proposal</h3>
+          </div>
+        </div>
+        <hr class="uc-divider">
+        <p class="uc-desc">Share a product roadmap decision, a pricing proposal, or a customer pitch and ask Claude to play devil's advocate. Get a structured critique — risks, assumptions you haven't questioned, and alternatives — before you commit.</p>
+        <ul class="uc-steps">
+          <li><span class="step-num">1</span> Describe the decision or paste the proposal</li>
+          <li><span class="step-num">2</span> "Find the weaknesses and what I might be missing"</li>
+          <li><span class="step-num">3</span> Refine your thinking based on the critique before presenting</li>
+        </ul>
+        <div class="time-save">⚡ Better decisions before they're made public</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── CTA ─── -->
+<div class="cta-banner">
+  <div class="cta-inner">
+    <h3>Ready to get started?</h3>
+    <p>Your Hydryx account gives you access to all three tools. Reach out to IT or your team lead to get set up.</p>
+    <div class="cta-btns">
+      <a href="https://claude.com/product/cowork" class="btn btn-primary">Read the cowork docs</a>
+      <a href="https://docs.anthropic.com/claude-code" class="btn btn-secondary">Read the code docs</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const teamDescriptions = {
+    software: 'Full-stack pipeline work — Django REST API, Python ECS parser, React Portal, Lambda algorithm, actuator control logic, Terraform.',
+    data:     'Analytics and reporting — Aurora/Redshift queries, Python/pandas pipelines, schema exploration, portal data flows.',
+    hardware: 'Device connectivity — MQTT payloads, comms module, valve commands, sensor calibration, edge firmware.',
+    ops:      'Field operations — site visits, device configuration, fleet monitoring, and cross-team communication with software and sales.',
+    sales:    'Customer outreach and success — demos, proposals, customer health checks, and translating technical questions into clear answers.'
+  };
+  const coworkTeamDescriptions = {
+  software: 'Reusable workflows for incident reports, release updates, and standardised cross-team requests.',
+  data:     'Repeatable analysis workflows for reporting, request intake, and explaining metrics to non-technical teams.',
+  hardware: 'Shared workflows for supplier document summaries, hardware handovers, and internal troubleshooting guides.',
+  ops:      'Operational workflows for daily fleet briefings, pre-visit packs, and post-visit summaries.',
+  sales:    'Commercial workflows for proposal drafting, meeting follow-up, and structured customer feedback summaries.'
+};
+
+  function switchTab(tab) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelector(`.tab-btn[data-tab="${tab}"]`).classList.add('active');
+    document.getElementById(`panel-${tab}`).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function switchTeam(team) {
+    document.querySelectorAll('.team-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.team-panel').forEach(p => p.classList.remove('active'));
+    document.querySelector(`.team-btn[data-team="${team}"]`).classList.add('active');
+    document.getElementById(`team-${team}`).classList.add('active');
+    document.getElementById('team-desc').textContent = teamDescriptions[team];
+  }
+  function switchCoworkTeam(team) {
+  document.querySelectorAll('#panel-cowork .team-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('#panel-cowork .team-panel').forEach(p => p.classList.remove('active'));
+
+  document.querySelector(`#panel-cowork .team-btn[data-team="${team}"]`).classList.add('active');
+  document.getElementById(`cowork-team-${team}`).classList.add('active');
+
+  document.getElementById('cowork-team-desc').textContent = coworkTeamDescriptions[team];
+}
+  
+</script>
+</body>
+</html>
